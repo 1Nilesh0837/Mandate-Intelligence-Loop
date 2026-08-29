@@ -37,3 +37,8 @@ desktop.ini
 htmlcov/
 .coverage
 coverage.xml
+
+# Hackathon submission form drafts
+docs/SUBMISSION.md
+docs/
+
