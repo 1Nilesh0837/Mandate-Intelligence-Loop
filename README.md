@@ -241,5 +241,5 @@ All compliance rules live in a single auditable file ([backend/stopping_rules.py
 ---
 
 <div align="center">
-Built for <b>Track 03 — AI Revenue Recovery</b>
+Built for <b>AI Revenue Recovery</b>
 </div>
