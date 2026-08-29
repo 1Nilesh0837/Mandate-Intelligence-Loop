@@ -50,7 +50,7 @@ same-day-retry baseline and reports honest, non-cherry-picked numbers:
 ---
 
 ### GitHub Repository URL
-`[ADD YOUR REPO URL HERE]`
+https://github.com/1Nilesh0837/Mandate-Intelligence-Loop
 
 ---
 

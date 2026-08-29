@@ -144,7 +144,7 @@ mandate-intelligence-loop/
 ### 1. Clone & Setup Environment
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/mandate-intelligence-loop.git
+git clone https://github.com/1Nilesh0837/Mandate-Intelligence-Loop.git
 cd mandate-intelligence-loop
 
 # Create and activate virtual environment
