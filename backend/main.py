@@ -38,7 +38,9 @@ logging.basicConfig(
 )
 logger = logging.getLogger("mandate_loop")
 
-FRONTEND_INDEX = Path(__file__).resolve().parent.parent / "frontend" / "index.html"
+FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
+FRONTEND_INDEX = FRONTEND_DIR / "index.html"
+FRONTEND_CSS = FRONTEND_DIR / "tailwind.css"
 
 _FAVICON_SVG = (
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
@@ -103,7 +105,7 @@ async def security_and_observability_middleware(request: Request, call_next):
     response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
     response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
 
-    if request.url.path not in ("/", "/favicon.ico"):
+    if request.url.path not in ("/", "/favicon.ico", "/assets/tailwind.css"):
         response.headers.setdefault("Cache-Control", "no-store")
     return response
 
@@ -183,6 +185,17 @@ def favicon():
     return Response(
         content=_FAVICON_SVG,
         media_type="image/svg+xml",
+        headers={"Cache-Control": "public, max-age=86400"},
+    )
+
+
+@app.get("/assets/tailwind.css", include_in_schema=False)
+def serve_tailwind_css():
+    if not FRONTEND_CSS.exists():
+        raise HTTPException(404, "Compiled stylesheet not found.")
+    return FileResponse(
+        FRONTEND_CSS,
+        media_type="text/css",
         headers={"Cache-Control": "public, max-age=86400"},
     )
 

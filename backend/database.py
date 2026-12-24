@@ -12,6 +12,7 @@ import logging
 import os
 import sqlite3
 import tempfile
+import threading
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Iterable
@@ -21,6 +22,7 @@ from backend import config
 logger = logging.getLogger(__name__)
 
 _initialized_targets: set[str] = set()
+_init_lock = threading.Lock()
 
 
 def get_database_url() -> str:
@@ -114,8 +116,7 @@ def get_conn():
     conn = sqlite3.connect(db_path, timeout=15.0)
     conn.row_factory = sqlite3.Row
     try:
-        conn.execute("PRAGMA journal_mode=WAL")
-        conn.execute("PRAGMA synchronous=NORMAL")
+        conn.execute("PRAGMA busy_timeout=15000")
         yield conn
     except Exception:
         conn.rollback()
@@ -155,6 +156,8 @@ def init_db() -> None:
                 )
             """)
         else:
+            conn.execute("PRAGMA journal_mode=WAL")
+            conn.execute("PRAGMA synchronous=NORMAL")
             conn.execute("""
                 CREATE TABLE IF NOT EXISTS audit_log (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -191,8 +194,12 @@ def init_db() -> None:
 
 
 def ensure_initialized() -> None:
-    if _target_key() not in _initialized_targets:
-        init_db()
+    target = _target_key()
+    if target in _initialized_targets:
+        return
+    with _init_lock:
+        if target not in _initialized_targets:
+            init_db()
 
 
 def save_batch_run(

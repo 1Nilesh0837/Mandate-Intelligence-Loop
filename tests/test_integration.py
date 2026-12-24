@@ -100,6 +100,12 @@ class TestOtherEndpoints:
         assert resp.status_code == 200
         assert "svg" in resp.headers["content-type"]
 
+    def test_tailwind_css_served(self, client):
+        resp = client.get("/assets/tailwind.css")
+        assert resp.status_code == 200
+        assert "text/css" in resp.headers["content-type"]
+        assert "surface-container-lowest" in resp.text
+
     def test_health_and_security_headers(self, client):
         resp = client.get("/health")
         assert resp.status_code == 200
