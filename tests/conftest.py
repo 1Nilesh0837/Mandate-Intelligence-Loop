@@ -1,10 +1,31 @@
 """Shared test fixtures for mandate-intelligence-loop tests."""
 import pytest
-from datetime import date
 
+from backend import config, database, main
 from backend.models import (
     Mandate, AttemptResult, OutreachResult, MandateOutcome,
 )
+
+
+@pytest.fixture(autouse=True)
+def isolated_storage(tmp_path, monkeypatch):
+    """Isolate every test to a fresh temporary SQLite DB and clean in-memory state."""
+    db_file = tmp_path / "test_mandate_loop.db"
+    monkeypatch.setenv("DB_PATH", str(db_file))
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    monkeypatch.delenv("DATABASE_URL_POOLED", raising=False)
+    monkeypatch.delenv("POSTGRES_URL", raising=False)
+    monkeypatch.setattr(config, "DATABASE_URL", "")
+    monkeypatch.setattr(config, "DB_PATH", str(db_file))
+    monkeypatch.setattr(config, "ADMIN_API_KEY", "")
+
+    database._initialized_targets.clear()
+    main._last_run_cache["batch_id"] = None
+    main._last_run_cache["outcomes"] = []
+    main._last_run_cache["summary"] = None
+    main._rate_buckets.clear()
+    yield
+    database._initialized_targets.clear()
 
 
 @pytest.fixture

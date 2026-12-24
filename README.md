@@ -165,10 +165,24 @@ python scripts/run_batch.py
 
 ### 3. Option B — Run Full API & Web Dashboard
 ```bash
-# Start FastAPI backend
+# Start FastAPI backend (serves both API and UI at http://localhost:8000/)
 uvicorn backend.main:app --reload --port 8000
 ```
-Then open `frontend/index.html` in your browser (or serve via any static HTTP server).
+Then open `http://localhost:8000/` in your browser.
+
+---
+
+## ☁️ Deploying on Vercel
+
+This repository is configured for zero-build Python + Fluid Compute deployment on Vercel via `pyproject.toml`, `.python-version`, and `vercel.json`:
+
+1. Import `1Nilesh0837/Mandate-Intelligence-Loop` in Vercel (or connect via Git).
+2. Provision **Neon Postgres** from the Vercel Storage / Marketplace tab so `DATABASE_URL` is injected automatically (without `DATABASE_URL`, the app safely falls back to ephemeral `/tmp/mandate_loop.db`).
+3. Optional environment variables:
+   - `RAZORPAY_KEY_ID` / `RAZORPAY_KEY_SECRET`: enable live Razorpay test-mode order checks (otherwise uses `MockRazorpayClient`).
+   - `ADMIN_API_KEY`: require `X-API-Key` or `Authorization: Bearer` on `POST /batch/run`.
+   - `ALLOWED_ORIGINS`: comma-separated CORS origins (leave empty for same-origin only).
+   - `RATE_LIMIT_BATCH_RPM`: per-IP rate limit for `POST /batch/run` (default `20`).
 
 > 🔑 **Razorpay Test Keys (Optional)**:  
 > Copy `.env.example` to `.env` and provide `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET`. If omitted, the engine automatically uses `MockRazorpayClient` with identical response schemas for 100% offline, deterministic execution.

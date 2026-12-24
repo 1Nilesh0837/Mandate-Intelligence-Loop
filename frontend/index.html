@@ -4,6 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Mandate Intelligence Loop — Recovery Terminal</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.ico"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
@@ -124,28 +125,40 @@
 <body class="bg-surface-container-lowest text-on-surface font-body-md text-body-md min-h-screen grid-bg relative selection:bg-primary selection:text-surface-container-lowest">
 
 <!-- TopAppBar -->
-<header class="bg-surface-container-lowest/95 backdrop-blur-md border-b border-outline-variant flex justify-between items-center w-full px-margin py-3 sticky top-0 z-50">
+<header class="bg-surface-container-lowest/95 backdrop-blur-md border-b border-outline-variant flex justify-between items-center w-full px-4 sm:px-margin py-3 sticky top-0 z-50">
     <div class="flex items-center gap-3">
         <span class="material-symbols-outlined text-primary-container text-2xl" style="font-variation-settings: 'FILL' 1;">terminal</span>
         <div>
-            <div class="flex items-center gap-2">
-                <span class="font-headline-md text-lg font-bold text-primary tracking-tight">MANDATE_RECOVERY_TERMINAL</span>
-                <span class="bg-primary-container/20 border border-primary-container/50 text-primary-container text-[10px] font-label-xs px-2 py-0.5 rounded-sm uppercase tracking-wider">v1.0 • Track 03</span>
+            <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-headline-md text-base sm:text-lg font-bold text-primary tracking-tight">MANDATE_RECOVERY_TERMINAL</span>
+                <span class="bg-primary-container/20 border border-primary-container/50 text-primary-container text-[10px] font-label-xs px-2 py-0.5 rounded-sm uppercase tracking-wider" id="envBadge">v1.0</span>
             </div>
-            <p class="text-[11px] text-on-surface-variant font-label-xs hidden sm:block">Autonomous e-Mandate Resequencer & RBI-Compliant Recovery Engine</p>
+            <p class="text-[11px] text-on-surface-variant font-label-xs hidden sm:block">Autonomous e-Mandate Resequencer &amp; RBI-Compliant Recovery Engine</p>
         </div>
     </div>
-    
+
     <div class="flex items-center gap-3">
-        <button id="runBtn" class="bg-primary-container hover:bg-surface-tint text-on-primary-container font-label-xs font-bold text-xs px-4 py-2 rounded-sm flex items-center gap-2 transition-all duration-150 shadow-md shadow-primary-container/20 active:scale-95 uppercase tracking-wider cursor-pointer">
+        <button id="runBtn" class="bg-primary-container hover:bg-surface-tint text-on-primary-container font-label-xs font-bold text-xs px-3 sm:px-4 py-2 rounded-sm flex items-center gap-2 transition-all duration-150 shadow-md shadow-primary-container/20 active:scale-95 uppercase tracking-wider cursor-pointer disabled:opacity-60">
             <span class="material-symbols-outlined text-sm font-bold">play_arrow</span>
-            <span id="runBtnText">RUN BATCH (60 MANDATES)</span>
+            <span id="runBtnText">RUN BATCH</span>
         </button>
-        <div class="w-8 h-8 rounded-full border border-primary-container overflow-hidden hidden sm:block">
-            <img class="object-cover w-full h-full" alt="Admin" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpLdTbJ7W-wIgiPrkw1l5HjFPxBNXLvwp_tGY105QvqgvJ13XtTlEOYXg11_KEBKrTv0AWZsD5RAeoaWzwY3wMJGfhALrPkNar5xEJtYud4-KMplgI8wvoHfcvAb0v_XV0cwUhR3kmn66bCq6c_l8ZzXoEI-Xzimn_2hGW4j0XfAEOUsm-1jB_mmvcQwgO79OQA7Seq1A53eykh-wujOj_UG7bLUSrg8rlCzEe3VaBd-WtYs2Uq71W"/>
+        <div class="w-8 h-8 rounded-full border border-primary-container/70 bg-surface-container flex items-center justify-center hidden sm:flex" title="Compliance Operator">
+            <svg viewBox="0 0 24 24" class="w-4 h-4 text-primary-container" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
         </div>
     </div>
 </header>
+
+<!-- Mobile Navigation Strip -->
+<nav class="md:hidden bg-surface-container-low border-b border-outline-variant px-3 py-2 flex items-center gap-1.5 overflow-x-auto custom-scroll sticky top-[61px] z-40">
+    <button class="nav-btn shrink-0 px-3 py-1.5 text-[11px] font-label-xs rounded-sm bg-surface-container-highest text-primary border border-primary/50" data-tab="dashboard">DASHBOARD</button>
+    <button class="nav-btn shrink-0 px-3 py-1.5 text-[11px] font-label-xs rounded-sm text-on-surface-variant border border-transparent" data-tab="ledger">LEDGER</button>
+    <button class="nav-btn shrink-0 px-3 py-1.5 text-[11px] font-label-xs rounded-sm text-on-surface-variant border border-transparent" data-tab="stopping-rules">RULES</button>
+    <button class="nav-btn shrink-0 px-3 py-1.5 text-[11px] font-label-xs rounded-sm text-on-surface-variant border border-transparent" data-tab="pipeline-flow">PIPELINE</button>
+    <button class="nav-btn shrink-0 px-3 py-1.5 text-[11px] font-label-xs rounded-sm text-on-surface-variant border border-transparent" data-tab="audit-stream">AUDIT</button>
+    <button class="nav-btn shrink-0 px-3 py-1.5 text-[11px] font-label-xs rounded-sm text-on-surface-variant border border-transparent" data-tab="system-status">STATUS</button>
+</nav>
 
 <div class="flex flex-col md:flex-row min-h-[calc(100vh-65px)]">
     <!-- NavigationDrawer -->
@@ -195,21 +208,30 @@
         <div class="mt-auto p-4 border-t border-outline-variant/50">
             <div class="bg-surface-container border border-outline-variant/70 p-3 rounded-sm">
                 <div class="flex items-center gap-2 mb-1">
-                    <span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
-                    <span class="text-[10px] font-label-xs text-secondary font-bold uppercase">FASTAPI ENGINE ACTIVE</span>
+                    <span id="sidebarStatusDot" class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+                    <span id="sidebarEngineTitle" class="text-[10px] font-label-xs text-secondary font-bold uppercase">CONNECTING...</span>
                 </div>
-                <div class="text-[11px] text-on-surface-variant font-code-sm">
-                    API: <span class="text-primary font-bold">http://localhost:8000</span><br>
-                    Audit: <span class="text-secondary">IMMUTABLE_SQLITE</span><br>
-                    Tests: <span class="text-secondary font-bold">46/46 PASS (95%)</span>
+                <div class="text-[11px] text-on-surface-variant font-code-sm leading-relaxed">
+                    Env: <span id="sidebarEnv" class="text-primary font-bold">--</span><br>
+                    Store: <span id="sidebarStore" class="text-secondary">--</span><br>
+                    Audit: <span id="sidebarAuditCount" class="text-on-surface font-bold">--</span>
                 </div>
             </div>
         </div>
     </nav>
 
     <!-- Main Content Area -->
-    <main class="flex-1 p-margin flex flex-col gap-margin max-w-7xl">
-        
+    <main class="flex-1 p-4 sm:p-margin flex flex-col gap-margin max-w-7xl w-full">
+
+        <!-- Error / Offline Banner -->
+        <div id="errorBanner" class="hidden bg-tertiary-container/60 border border-on-tertiary-container/60 p-3 rounded-sm flex items-center justify-between gap-3 text-xs font-code-sm">
+            <div class="flex items-center gap-2 text-on-tertiary-container">
+                <span class="material-symbols-outlined text-base">warning</span>
+                <span id="errorBannerText">Unable to reach FastAPI backend.</span>
+            </div>
+            <button id="retryConnectionBtn" class="bg-surface-container-lowest border border-on-tertiary-container/50 text-on-tertiary-container px-2.5 py-1 rounded-sm font-label-xs uppercase hover:bg-tertiary-container cursor-pointer shrink-0">RETRY</button>
+        </div>
+
         <!-- Architectural 5-Step Loop Bar (Always Visible) -->
         <section class="bg-surface-container-low border border-outline-variant p-3 flex items-center justify-between gap-2 overflow-x-auto custom-scroll">
             <div class="flex items-center gap-2 text-xs font-label-xs shrink-0">
@@ -234,7 +256,7 @@
             <span class="text-outline-variant">→</span>
             <div class="flex items-center gap-2 text-xs font-label-xs shrink-0">
                 <span class="w-5 h-5 rounded-sm bg-tertiary-container text-on-tertiary-container border border-on-tertiary-container/50 flex items-center justify-center font-bold">5</span>
-                <div><span class="text-on-tertiary-container font-bold">TRACK & STOP</span> <span class="text-on-surface-variant text-[10px]">Compliant Hard Stop</span></div>
+                <div><span class="text-on-tertiary-container font-bold">TRACK &amp; STOP</span> <span class="text-on-surface-variant text-[10px]">Compliant Hard Stop</span></div>
             </div>
         </section>
 
@@ -244,9 +266,9 @@
         <div id="tab-dashboard" class="tab-content active flex-col gap-margin">
             <!-- KPI Section -->
             <section class="flex flex-col gap-3">
-                <div class="flex justify-between items-end border-b border-outline-variant pb-2">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end border-b border-outline-variant pb-2 gap-1">
                     <h1 class="font-headline-md text-headline-md text-on-surface">RECOVERY_OVERVIEW</h1>
-                    <span class="font-label-xs text-label-xs text-on-surface-variant" id="batchTimestamp">STATUS: READY_FOR_EXECUTION</span>
+                    <span class="font-label-xs text-label-xs text-on-surface-variant" id="batchTimestamp">STATUS: SYNCING_TELEMETRY...</span>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter">
@@ -254,7 +276,7 @@
                     <div class="bg-surface-container-low border border-outline-variant p-panel-padding flex flex-col justify-between h-32">
                         <span class="font-label-xs text-label-xs text-on-surface-variant uppercase tracking-widest">Baseline Recovery</span>
                         <div class="flex items-end justify-between">
-                            <span class="font-title-sm text-2xl text-on-surface font-bold" id="kpiBaseline">38.3%</span>
+                            <span class="font-title-sm text-2xl text-on-surface font-bold" id="kpiBaseline">--</span>
                             <span class="material-symbols-outlined text-on-surface-variant text-base">trending_flat</span>
                         </div>
                         <span class="text-[10px] font-label-xs text-on-surface-variant">Naive same-day retries</span>
@@ -264,37 +286,37 @@
                     <div class="bg-surface-container border border-outline-variant p-panel-padding flex flex-col justify-between h-32 border-l-4 border-l-secondary shadow-lg shadow-secondary/5">
                         <span class="font-label-xs text-label-xs text-secondary uppercase tracking-widest font-bold">Predictive Recovery</span>
                         <div class="flex items-end justify-between">
-                            <span class="font-title-sm text-2xl text-secondary font-bold" id="kpiPredictive">93.3%</span>
+                            <span class="font-title-sm text-2xl text-secondary font-bold" id="kpiPredictive">--</span>
                             <span class="material-symbols-outlined text-secondary text-base">trending_up</span>
                         </div>
-                        <span class="text-[10px] font-label-xs text-secondary font-bold" id="kpiLift">+55.0% Net Lift</span>
+                        <span class="text-[10px] font-label-xs text-secondary font-bold" id="kpiLift">--</span>
                     </div>
 
                     <!-- Total Recovered -->
                     <div class="bg-surface-container border border-outline-variant p-panel-padding flex flex-col justify-between h-32 border-l-4 border-l-primary-container">
                         <span class="font-label-xs text-label-xs text-primary-container uppercase tracking-widest font-bold">Gross Recovered</span>
                         <div class="flex items-end justify-between">
-                            <span class="font-title-sm text-xl text-primary-container font-bold" id="kpiGross">₹91,394.50</span>
+                            <span class="font-title-sm text-xl text-primary-container font-bold" id="kpiGross">--</span>
                             <span class="material-symbols-outlined text-primary-container text-base">account_balance_wallet</span>
                         </div>
-                        <span class="text-[10px] font-label-xs text-on-surface-variant">vs ₹40,977 baseline</span>
+                        <span class="text-[10px] font-label-xs text-on-surface-variant" id="kpiBaselineAmount">vs -- baseline</span>
                     </div>
 
                     <!-- Net Recovered -->
                     <div class="bg-surface-container-low border border-outline-variant p-panel-padding flex flex-col justify-between h-32 border-l-2 border-l-primary">
                         <span class="font-label-xs text-label-xs text-primary uppercase tracking-widest font-bold">Net (Post-Cost)</span>
                         <div class="flex items-end justify-between">
-                            <span class="font-title-sm text-xl text-primary font-bold" id="kpiNet">₹91,388.60</span>
+                            <span class="font-title-sm text-xl text-primary font-bold" id="kpiNet">--</span>
                             <span class="material-symbols-outlined text-primary text-base">payments</span>
                         </div>
-                        <span class="text-[10px] font-label-xs text-on-surface-variant">Outreach Cost: <strong class="text-on-surface" id="kpiCost">₹5.90</strong></span>
+                        <span class="text-[10px] font-label-xs text-on-surface-variant">Outreach Cost: <strong class="text-on-surface" id="kpiCost">--</strong></span>
                     </div>
 
                     <!-- Compliant Stops -->
                     <div class="bg-surface-container-low border border-outline-variant p-panel-padding flex flex-col justify-between h-32 border-l-4 border-l-on-tertiary-container">
                         <span class="font-label-xs text-label-xs text-on-tertiary-container uppercase tracking-widest font-bold">Compliant Stops</span>
                         <div class="flex items-end justify-between">
-                            <span class="font-title-sm text-2xl text-on-tertiary-container font-bold" id="kpiStops">4</span>
+                            <span class="font-title-sm text-2xl text-on-tertiary-container font-bold" id="kpiStops">--</span>
                             <span class="material-symbols-outlined text-on-tertiary-container text-base">gavel</span>
                         </div>
                         <span class="text-[10px] font-label-xs text-on-surface-variant">Zero-harassment rule</span>
@@ -304,26 +326,26 @@
 
             <!-- Recovery Comparison Lift Graph -->
             <section class="bg-surface-container border border-outline-variant p-4 flex flex-col gap-3">
-                <div class="flex justify-between items-center">
+                <div class="flex justify-between items-center flex-wrap gap-2">
                     <h3 class="font-label-xs text-xs text-primary uppercase tracking-wider font-bold">STATISTICAL_LIFT_BENCHMARK</h3>
-                    <span class="text-xs text-secondary font-bold font-code-sm">+143% EFFICIENCY GAIN</span>
+                    <span class="text-xs text-secondary font-bold font-code-sm" id="liftEfficiencyLabel">--</span>
                 </div>
                 <div class="flex flex-col gap-2">
                     <div class="flex justify-between text-xs font-code-sm text-on-surface-variant">
                         <span>Baseline Retry (Industry Naive Standard)</span>
-                        <span id="barBaselineVal" class="font-bold text-on-surface">38.3%</span>
+                        <span id="barBaselineVal" class="font-bold text-on-surface">--</span>
                     </div>
                     <div class="w-full bg-surface-container-lowest h-3 border border-outline-variant/60 rounded-sm overflow-hidden">
-                        <div id="barBaseline" class="h-full bg-outline-variant transition-all duration-700" style="width: 38.3%"></div>
+                        <div id="barBaseline" class="h-full bg-outline-variant transition-all duration-700" style="width: 0%"></div>
                     </div>
                 </div>
                 <div class="flex flex-col gap-2">
                     <div class="flex justify-between text-xs font-code-sm text-secondary">
                         <span class="font-bold">Mandate Intelligence Loop (Predictive + Compliant Escalation)</span>
-                        <span id="barPredictiveVal" class="font-bold text-secondary">93.3%</span>
+                        <span id="barPredictiveVal" class="font-bold text-secondary">--</span>
                     </div>
                     <div class="w-full bg-surface-container-lowest h-3 border border-outline-variant/60 rounded-sm overflow-hidden">
-                        <div id="barPredictive" class="h-full bg-secondary transition-all duration-700" style="width: 93.3%"></div>
+                        <div id="barPredictive" class="h-full bg-secondary transition-all duration-700" style="width: 0%"></div>
                     </div>
                 </div>
             </section>
@@ -333,37 +355,44 @@
                 <div class="flex items-center justify-between flex-wrap gap-2">
                     <div class="flex items-center gap-2">
                         <span class="material-symbols-outlined text-on-tertiary-container text-sm">shield</span>
-                        <h3 class="font-label-xs text-xs text-on-tertiary-container uppercase tracking-wider font-bold">VERIFIED_CORRECT_STOP (RBI/NPCI BOUNDED & GATED PROOF)</h3>
+                        <h3 class="font-label-xs text-xs text-on-tertiary-container uppercase tracking-wider font-bold">VERIFIED_CORRECT_STOP (RBI/NPCI BOUNDED &amp; GATED PROOF)</h3>
                     </div>
                     <span class="bg-tertiary-container text-on-tertiary-container border border-on-tertiary-container/30 px-2 py-0.5 text-[10px] font-label-xs uppercase">STOPPING_RULE_FIRED</span>
                 </div>
                 <p class="font-code-sm text-code-sm text-on-surface bg-surface-container-lowest p-3 border border-outline-variant/60 rounded-sm" id="stopCaseText">
-                    Aman Singh (MND1018): 2 outreach attempt(s), no promise-to-pay, stopped per rule 'reached max outreach contacts (2) with no promise — stopping, flagged for manual review'. Correctly avoided a MND1018 3rd+ contact instead of over-collecting.
+                    Awaiting batch execution telemetry...
                 </p>
             </section>
 
-            <!-- Quick Ledger View Container -->
-            <div id="dashboardLedgerContainer"></div>
+            <!-- Quick Ledger Preview Container -->
+            <section id="dashboardLedgerContainer" class="bg-surface-container-low border border-outline-variant p-4 flex flex-col gap-3">
+                <div class="flex justify-between items-center border-b border-outline-variant pb-2">
+                    <h3 class="font-label-xs text-xs text-primary uppercase tracking-wider font-bold">PRIORITY_DECISIONS_SNAPSHOT</h3>
+                    <button id="viewAllLedgerBtn" class="text-[11px] font-label-xs text-secondary hover:text-primary uppercase cursor-pointer">VIEW FULL LEDGER →</button>
+                </div>
+                <div id="dashboardSnapshotRows" class="text-xs font-code-sm text-on-surface-variant">Loading snapshot...</div>
+            </section>
         </div>
 
         <!-- ==================================================================== -->
-        <!-- TAB 2: FULL MANDATE LEDGER (Advanced Filters, Sorting, Search)       -->
+        <!-- TAB 2: FULL MANDATE LEDGER (Filters, Sorting, Search)                -->
         <!-- ==================================================================== -->
         <div id="tab-ledger" class="tab-content flex-col gap-margin">
             <section class="flex flex-col gap-gutter flex-1">
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end border-b border-outline-variant pb-2 gap-3">
                     <div>
                         <h2 class="font-headline-md text-headline-md text-on-surface">MANDATE_LEDGER_EXPLORER</h2>
-                        <span class="font-label-xs text-label-xs text-on-surface-variant" id="batchIdLabel">BATCH_ID: B-60-SYNTHETIC • 60 RECORDS</span>
+                        <span class="font-label-xs text-label-xs text-on-surface-variant" id="batchIdLabel">BATCH: LOADING...</span>
                     </div>
-                    
+
                     <div class="flex items-center gap-2 flex-wrap">
                         <input type="text" id="searchInput" placeholder="SEARCH (NAME / BANK / ID)..." class="bg-surface-container-lowest border border-outline-variant text-on-surface px-3 py-1.5 text-xs font-code-sm placeholder:text-on-surface-variant/50 focus:border-primary focus:ring-0 rounded-sm w-56 outline-none"/>
-                        
-                        <div class="flex bg-surface-container-lowest border border-outline-variant rounded-sm p-0.5 text-[11px] font-label-xs">
+
+                        <div class="flex bg-surface-container-lowest border border-outline-variant rounded-sm p-0.5 text-[11px] font-label-xs flex-wrap">
                             <button class="filter-btn px-2.5 py-1 text-primary bg-surface-container-highest rounded-sm font-bold" data-filter="all">ALL</button>
                             <button class="filter-btn px-2.5 py-1 text-on-surface-variant hover:text-on-surface" data-filter="recovered_by_predicted_retry">RETRY</button>
                             <button class="filter-btn px-2.5 py-1 text-on-surface-variant hover:text-on-surface" data-filter="recovered_by_promise">PROMISE</button>
+                            <button class="filter-btn px-2.5 py-1 text-on-surface-variant hover:text-on-surface" data-filter="recovered_partial">PARTIAL</button>
                             <button class="filter-btn px-2.5 py-1 text-on-surface-variant hover:text-on-surface" data-filter="stopped_unresolved">STOPPED</button>
                         </div>
                     </div>
@@ -384,7 +413,6 @@
                             </tr>
                         </thead>
                         <tbody class="font-code-sm text-code-sm text-on-surface divide-y divide-outline-variant/40" id="tbody">
-                            <!-- Populated via JS -->
                         </tbody>
                     </table>
                 </div>
@@ -396,17 +424,15 @@
         <!-- ==================================================================== -->
         <div id="tab-stopping-rules" class="tab-content flex-col gap-margin">
             <section class="flex flex-col gap-3">
-                <div class="flex justify-between items-end border-b border-outline-variant pb-2">
+                <div class="flex justify-between items-end border-b border-outline-variant pb-2 flex-wrap gap-2">
                     <div>
-                        <h2 class="font-headline-md text-headline-md text-on-surface">STOPPING_RULES_&_COMPLIANCE_ENGINE</h2>
+                        <h2 class="font-headline-md text-headline-md text-on-surface">STOPPING_RULES_&amp;_COMPLIANCE_ENGINE</h2>
                         <p class="text-xs text-on-surface-variant font-code-sm">Centralized anti-harassment limits based on RBI/NPCI e-mandate and fair-debt recovery guidelines.</p>
                     </div>
                     <span class="bg-tertiary-container text-on-tertiary-container border border-on-tertiary-container/50 px-2 py-0.5 text-xs font-label-xs">ENFORCEMENT: STRICT</span>
                 </div>
 
-                <!-- Rules Grid -->
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
-                    <!-- Rule 1 -->
                     <div class="bg-surface-container border border-outline-variant p-4 rounded-sm flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-2">
@@ -423,7 +449,6 @@
                         </div>
                     </div>
 
-                    <!-- Rule 2 -->
                     <div class="bg-surface-container border border-outline-variant p-4 rounded-sm flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-2">
@@ -440,7 +465,6 @@
                         </div>
                     </div>
 
-                    <!-- Rule 3 -->
                     <div class="bg-surface-container border border-outline-variant p-4 rounded-sm flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-2">
@@ -457,14 +481,13 @@
                         </div>
                     </div>
 
-                    <!-- Rule 4 -->
                     <div class="bg-surface-container border border-outline-variant p-4 rounded-sm flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-2">
                                 <span class="font-label-xs text-xs text-primary-container font-bold">RULE_04</span>
                                 <span class="bg-primary-container/10 text-primary-container border border-primary-container/30 px-1.5 py-0.5 text-[10px] font-label-xs">PROMISE TRACKING</span>
                             </div>
-                            <h4 class="font-title-sm text-sm text-primary font-bold mb-1">Grace Period & Broken Promise Cap</h4>
+                            <h4 class="font-title-sm text-sm text-primary font-bold mb-1">Grace Period &amp; Broken Promise Cap</h4>
                             <p class="text-xs text-on-surface-variant font-code-sm leading-relaxed">
                                 A <code class="text-primary font-bold">PROMISE_GRACE_DAYS = 2</code> cooldown applies after a payer commits to a settlement date. 2 consecutive broken promises halt automated retries and escalate to manual review.
                             </p>
@@ -474,7 +497,6 @@
                         </div>
                     </div>
 
-                    <!-- Rule 5 -->
                     <div class="bg-surface-container border border-outline-variant p-4 rounded-sm flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-2">
@@ -483,7 +505,7 @@
                             </div>
                             <h4 class="font-title-sm text-sm text-primary font-bold mb-1">Every Stop Is Audited</h4>
                             <p class="text-xs text-on-surface-variant font-code-sm leading-relaxed">
-                                No silent drops. Whenever a stopping rule halts an action, the plain-English compliance justification is recorded verbatim to the SQLite append-only audit trail.
+                                No silent drops. Whenever a stopping rule halts an action, the plain-English compliance justification is recorded verbatim to the append-only audit trail.
                             </p>
                         </div>
                         <div class="mt-3 pt-2 border-t border-outline-variant/40 text-[11px] text-on-surface-variant font-code-sm">
@@ -492,15 +514,12 @@
                     </div>
                 </div>
 
-                <!-- Live Stopped Mandates Table -->
                 <div class="bg-surface-container-low border border-outline-variant p-4 mt-4">
                     <h3 class="font-headline-md text-base text-on-surface mb-3 flex items-center gap-2">
                         <span class="material-symbols-outlined text-on-tertiary-container text-base">gavel</span>
                         CURRENT_BATCH_STOPPED_MANDATES_AUDIT
                     </h3>
-                    <div id="stoppedMandatesList" class="flex flex-col gap-2">
-                        <!-- Populated by JS -->
-                    </div>
+                    <div id="stoppedMandatesList" class="flex flex-col gap-2"></div>
                 </div>
             </section>
         </div>
@@ -512,12 +531,10 @@
             <section class="flex flex-col gap-gutter">
                 <div class="border-b border-outline-variant pb-2">
                     <h2 class="font-headline-md text-headline-md text-on-surface">AUTONOMOUS_PIPELINE_ARCHITECTURE</h2>
-                    <p class="text-xs text-on-surface-variant font-code-sm">Closed-loop decision state machine for recurring subscription & e-mandate revenue recovery.</p>
+                    <p class="text-xs text-on-surface-variant font-code-sm">Closed-loop decision state machine for recurring subscription &amp; e-mandate revenue recovery.</p>
                 </div>
 
-                <!-- Visual Node Architecture -->
                 <div class="grid grid-cols-1 lg:grid-cols-5 gap-3">
-                    <!-- Node 1 -->
                     <div class="bg-surface-container border border-outline-variant p-4 flex flex-col gap-2 border-t-4 border-t-primary">
                         <div class="flex justify-between items-center">
                             <span class="font-label-xs text-xs text-primary font-bold">NODE 01</span>
@@ -525,10 +542,9 @@
                         </div>
                         <h4 class="font-title-sm text-sm text-on-surface font-bold">Mandate Ingestion</h4>
                         <p class="text-xs text-on-surface-variant font-code-sm">Flags upcoming due and failed debits across HDFC, ICICI, SBI, Axis, Kotak, and PNB.</p>
-                        <div class="mt-auto pt-2 text-[11px] text-primary font-bold">Input: 60/60 Mandates</div>
+                        <div class="mt-auto pt-2 text-[11px] text-primary font-bold" id="pipeNode1Metric">Input: --</div>
                     </div>
 
-                    <!-- Node 2 -->
                     <div class="bg-surface-container border border-outline-variant p-4 flex flex-col gap-2 border-t-4 border-t-secondary">
                         <div class="flex justify-between items-center">
                             <span class="font-label-xs text-xs text-secondary font-bold">NODE 02</span>
@@ -536,10 +552,9 @@
                         </div>
                         <h4 class="font-title-sm text-sm text-on-surface font-bold">Explainable Scoring</h4>
                         <p class="text-xs text-on-surface-variant font-code-sm">Evaluates salary proximity (45%), bank clearing history (35%), and weekday liquidity patterns (20%).</p>
-                        <div class="mt-auto pt-2 text-[11px] text-secondary font-bold">Score Range: [0.10 – 0.98]</div>
+                        <div class="mt-auto pt-2 text-[11px] text-secondary font-bold">Score Range: [0.10 – 1.00]</div>
                     </div>
 
-                    <!-- Node 3 -->
                     <div class="bg-surface-container border border-outline-variant p-4 flex flex-col gap-2 border-t-4 border-t-secondary-fixed">
                         <div class="flex justify-between items-center">
                             <span class="font-label-xs text-xs text-secondary-fixed font-bold">NODE 03</span>
@@ -547,10 +562,9 @@
                         </div>
                         <h4 class="font-title-sm text-sm text-on-surface font-bold">Resequenced Retry</h4>
                         <p class="text-xs text-on-surface-variant font-code-sm">Executes automated debit on top-scored days within the 3-retry budget without bothering the customer.</p>
-                        <div class="mt-auto pt-2 text-[11px] text-secondary-fixed font-bold">Direct Recovery: ~76%</div>
+                        <div class="mt-auto pt-2 text-[11px] text-secondary-fixed font-bold" id="pipeNode3Metric">Direct Recovery: --</div>
                     </div>
 
-                    <!-- Node 4 -->
                     <div class="bg-surface-container border border-outline-variant p-4 flex flex-col gap-2 border-t-4 border-t-primary-container">
                         <div class="flex justify-between items-center">
                             <span class="font-label-xs text-xs text-primary-container font-bold">NODE 04</span>
@@ -558,39 +572,37 @@
                         </div>
                         <h4 class="font-title-sm text-sm text-on-surface font-bold">Hinglish Outreach</h4>
                         <p class="text-xs text-on-surface-variant font-code-sm">If automated retries fail: sends contextual soft SMS nudge → voice call escalation soliciting promise-to-pay.</p>
-                        <div class="mt-auto pt-2 text-[11px] text-primary-container font-bold">Outreach Cost: ₹5.90</div>
+                        <div class="mt-auto pt-2 text-[11px] text-primary-container font-bold" id="pipeNode4Metric">Outreach Cost: --</div>
                     </div>
 
-                    <!-- Node 5 -->
                     <div class="bg-surface-container border border-outline-variant p-4 flex flex-col gap-2 border-t-4 border-t-on-tertiary-container">
                         <div class="flex justify-between items-center">
                             <span class="font-label-xs text-xs text-on-tertiary-container font-bold">NODE 05</span>
-                            <span class="text-xs font-bold text-on-tertiary-container font-code-sm">TRACK & STOP</span>
+                            <span class="text-xs font-bold text-on-tertiary-container font-code-sm">TRACK &amp; STOP</span>
                         </div>
                         <h4 class="font-title-sm text-sm text-on-surface font-bold">Compliant Resolution</h4>
-                        <p class="text-xs text-on-surface-variant font-code-sm">Updates promise ledger or fires stopping rule if contacts exhausted. 100% of decisions written to SQLite audit log.</p>
-                        <div class="mt-auto pt-2 text-[11px] text-on-tertiary-container font-bold">Compliant Stops: 4</div>
+                        <p class="text-xs text-on-surface-variant font-code-sm">Updates promise ledger or fires stopping rule if contacts exhausted. 100% of decisions written to persistent audit log.</p>
+                        <div class="mt-auto pt-2 text-[11px] text-on-tertiary-container font-bold" id="pipeNode5Metric">Compliant Stops: --</div>
                     </div>
                 </div>
 
-                <!-- Predictor Formula Explainer -->
                 <div class="bg-surface-container-low border border-outline-variant p-4">
                     <h3 class="font-headline-md text-base text-primary mb-2">EXPLAINABLE_SCORING_FORMULA</h3>
                     <div class="bg-surface-container-lowest p-3 border border-outline-variant/60 font-code-sm text-xs text-on-surface leading-relaxed">
-                        <span class="text-secondary font-bold">P(Success_Window)</span> = 
-                        (<span class="text-primary font-bold">0.45</span> × Salary_Proximity_Score) + 
-                        (<span class="text-secondary-fixed font-bold">0.35</span> × Bank_Clearing_Score) + 
+                        <span class="text-secondary font-bold">P(Success_Window)</span> =
+                        (<span class="text-primary font-bold">0.45</span> × Salary_Proximity_Score) +
+                        (<span class="text-secondary-fixed font-bold">0.35</span> × Bank_Clearing_Score) +
                         (<span class="text-primary-container font-bold">0.20</span> × Weekday_Score)
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-3 text-xs font-code-sm text-on-surface-variant">
                         <div class="p-2 border border-outline-variant/40 bg-surface-container">
-                            <strong class="text-primary">Salary Proximity:</strong> Peaks 1–4 days after salary credit day (day 1, 5, 28). Same-day debit penalized for settlement race.
+                            <strong class="text-primary">Salary Proximity:</strong> Peaks 1–4 days after salary credit day (day 1, 5, 28, 30). Same-day debit penalized for settlement race.
                         </div>
                         <div class="p-2 border border-outline-variant/40 bg-surface-container">
                             <strong class="text-secondary-fixed">Bank Clearing:</strong> HDFC (82%), ICICI (80%), Axis (78%), SBI (71%), PNB (66%) + boost for past customer success days.
                         </div>
                         <div class="p-2 border border-outline-variant/40 bg-surface-container">
-                            <strong class="text-primary-container">Weekday Pattern:</strong> Midweek debits score 1.0; Mondays score 0.75; Weekends penalised at 0.35 due to clearing delays.
+                            <strong class="text-primary-container">Weekday Pattern:</strong> Midweek debits score 1.0; Mondays score 0.75; Weekends penalized at 0.35 due to clearing delays.
                         </div>
                     </div>
                 </div>
@@ -598,19 +610,30 @@
         </div>
 
         <!-- ==================================================================== -->
-        <!-- TAB 5: AUDIT STREAM (Real-time SQLite Stream)                        -->
+        <!-- TAB 5: AUDIT STREAM (Real-time Persisted Stream)                     -->
         <!-- ==================================================================== -->
         <div id="tab-audit-stream" class="tab-content flex-col gap-margin">
             <section class="flex flex-col gap-gutter flex-1">
-                <div class="flex justify-between items-end border-b border-outline-variant pb-2">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end border-b border-outline-variant pb-2 gap-3">
                     <div>
                         <h2 class="font-headline-md text-headline-md text-on-surface">SYSTEM_AUDIT_STREAM</h2>
-                        <p class="text-xs text-on-surface-variant font-code-sm">Append-only SQLite event trail recording every decision, amount, and compliance reason.</p>
+                        <p class="text-xs text-on-surface-variant font-code-sm">Append-only persisted event trail recording every decision, amount, and compliance reason.</p>
                     </div>
-                    <button id="refreshAuditBtn" class="bg-surface-container hover:bg-surface-container-high border border-outline-variant text-xs text-primary px-3 py-1.5 rounded-sm font-label-xs flex items-center gap-1">
-                        <span class="material-symbols-outlined text-sm">refresh</span>
-                        REFRESH_LOGS
-                    </button>
+                    <div class="flex items-center gap-2">
+                        <select id="auditStageFilter" class="bg-surface-container-lowest border border-outline-variant text-on-surface px-2.5 py-1.5 text-xs font-code-sm rounded-sm focus:border-primary focus:ring-0">
+                            <option value="">ALL STAGES</option>
+                            <option value="detect">DETECT</option>
+                            <option value="baseline">BASELINE</option>
+                            <option value="predict">PREDICT</option>
+                            <option value="prevent">PREVENT</option>
+                            <option value="recover">RECOVER</option>
+                            <option value="track">TRACK</option>
+                        </select>
+                        <button id="refreshAuditBtn" class="bg-surface-container hover:bg-surface-container-high border border-outline-variant text-xs text-primary px-3 py-1.5 rounded-sm font-label-xs flex items-center gap-1 cursor-pointer">
+                            <span class="material-symbols-outlined text-sm">refresh</span>
+                            REFRESH_LOGS
+                        </button>
+                    </div>
                 </div>
 
                 <div class="bg-surface-container-lowest border border-outline-variant p-3 rounded-sm font-code-sm text-xs max-h-[600px] overflow-y-auto custom-scroll" id="auditStreamContainer">
@@ -624,61 +647,47 @@
         <!-- ==================================================================== -->
         <div id="tab-system-status" class="tab-content flex-col gap-margin">
             <section class="flex flex-col gap-3">
-                <div class="border-b border-outline-variant pb-2">
-                    <h2 class="font-headline-md text-headline-md text-on-surface">SYSTEM_DIAGNOSTICS_&_HEALTH</h2>
-                    <p class="text-xs text-on-surface-variant font-code-sm">Runtime configuration, test coverage verification, and engine telemetry.</p>
+                <div class="flex justify-between items-end border-b border-outline-variant pb-2">
+                    <div>
+                        <h2 class="font-headline-md text-headline-md text-on-surface">SYSTEM_DIAGNOSTICS_&amp;_HEALTH</h2>
+                        <p class="text-xs text-on-surface-variant font-code-sm">Live runtime configuration, persistence health, and adapter telemetry.</p>
+                    </div>
+                    <button id="refreshStatusBtn" class="bg-surface-container hover:bg-surface-container-high border border-outline-variant text-xs text-primary px-3 py-1.5 rounded-sm font-label-xs flex items-center gap-1 cursor-pointer">
+                        <span class="material-symbols-outlined text-sm">refresh</span>
+                        REFRESH
+                    </button>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
                     <div class="bg-surface-container border border-outline-variant p-4 flex flex-col justify-between h-28 border-l-2 border-l-secondary">
-                        <span class="text-[11px] font-label-xs text-secondary uppercase font-bold">FASTAPI SERVER</span>
-                        <div class="text-lg font-bold text-on-surface" id="diagApiStatus">ONLINE (8000)</div>
-                        <span class="text-[10px] text-on-surface-variant font-code-sm">GET /health: 200 OK</span>
+                        <span class="text-[11px] font-label-xs text-secondary uppercase font-bold">FASTAPI ENGINE</span>
+                        <div class="text-lg font-bold text-on-surface" id="diagApiStatus">CHECKING...</div>
+                        <span class="text-[10px] text-on-surface-variant font-code-sm" id="diagApiDetail">GET /system/status</span>
                     </div>
 
                     <div class="bg-surface-container border border-outline-variant p-4 flex flex-col justify-between h-28 border-l-2 border-l-primary">
-                        <span class="text-[11px] font-label-xs text-primary uppercase font-bold">SQLITE AUDIT DB</span>
-                        <div class="text-lg font-bold text-primary" id="diagDbRows">350+ ROWS</div>
-                        <span class="text-[10px] text-on-surface-variant font-code-sm">mandate_loop.db</span>
+                        <span class="text-[11px] font-label-xs text-primary uppercase font-bold">AUDIT DATABASE</span>
+                        <div class="text-lg font-bold text-primary" id="diagDbRows">--</div>
+                        <span class="text-[10px] text-on-surface-variant font-code-sm" id="diagDbLocation">--</span>
                     </div>
 
                     <div class="bg-surface-container border border-outline-variant p-4 flex flex-col justify-between h-28 border-l-2 border-l-primary-container">
-                        <span class="text-[11px] font-label-xs text-primary-container uppercase font-bold">TEST SUITE</span>
-                        <div class="text-lg font-bold text-primary-container">46 / 46 PASS</div>
-                        <span class="text-[10px] text-on-surface-variant font-code-sm">95% Code Coverage (1.02s)</span>
+                        <span class="text-[11px] font-label-xs text-primary-container uppercase font-bold">BATCH HISTORY</span>
+                        <div class="text-lg font-bold text-primary-container" id="diagBatchCount">--</div>
+                        <span class="text-[10px] text-on-surface-variant font-code-sm" id="diagBatchId">--</span>
                     </div>
 
                     <div class="bg-surface-container border border-outline-variant p-4 flex flex-col justify-between h-28 border-l-2 border-l-secondary-fixed">
                         <span class="text-[11px] font-label-xs text-secondary-fixed uppercase font-bold">RAZORPAY ADAPTER</span>
-                        <div class="text-lg font-bold text-secondary-fixed">MOCK / TEST SDK</div>
-                        <span class="text-[10px] text-on-surface-variant font-code-sm">Zero API Key Failure Risk</span>
+                        <div class="text-lg font-bold text-secondary-fixed" id="diagRzpMode">--</div>
+                        <span class="text-[10px] text-on-surface-variant font-code-sm" id="diagRzpDetail">--</span>
                     </div>
                 </div>
 
-                <!-- Test Coverage Breakdown -->
                 <div class="bg-surface-container-low border border-outline-variant p-4 mt-2">
-                    <h3 class="font-headline-md text-base text-primary mb-3">TEST_SUITE_VERIFICATION_MATRIX</h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 font-code-sm text-xs">
-                        <div class="bg-surface-container p-3 border border-outline-variant/60">
-                            <div class="text-secondary font-bold mb-1">tests/test_predictor.py</div>
-                            <div class="text-on-surface-variant">12 tests passing</div>
-                            <div class="text-[10px] text-on-surface mt-1">Score bounds [0,1], weekend penalty, min-gap days</div>
-                        </div>
-                        <div class="bg-surface-container p-3 border border-outline-variant/60">
-                            <div class="text-primary font-bold mb-1">tests/test_stopping_rules.py</div>
-                            <div class="text-on-surface-variant">14 tests passing</div>
-                            <div class="text-[10px] text-on-surface mt-1">Exact threshold boundaries, anti-harassment limits</div>
-                        </div>
-                        <div class="bg-surface-container p-3 border border-outline-variant/60">
-                            <div class="text-primary-container font-bold mb-1">tests/test_metrics.py</div>
-                            <div class="text-on-surface-variant">10 tests passing</div>
-                            <div class="text-[10px] text-on-surface mt-1">Deterministic fixtures for recovery rate & ROI</div>
-                        </div>
-                        <div class="bg-surface-container p-3 border border-outline-variant/60">
-                            <div class="text-secondary-fixed font-bold mb-1">tests/test_integration.py</div>
-                            <div class="text-on-surface-variant">10 tests passing</div>
-                            <div class="text-[10px] text-on-surface mt-1">FastAPI TestClient /batch/run, /mandates, /audit</div>
-                        </div>
+                    <h3 class="font-headline-md text-base text-primary mb-3">LIVE_POLICY_&_SCORING_CONFIGURATION</h3>
+                    <div id="diagConfigGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 font-code-sm text-xs text-on-surface-variant">
+                        Loading live configuration...
                     </div>
                 </div>
             </section>
@@ -687,9 +696,8 @@
     </main>
 </div>
 
-<!-- Scripts -->
 <script>
-const API_BASE = "http://localhost:8000";
+const API_BASE = window.location.protocol === "file:" ? "http://localhost:8000" : "";
 const runBtn = document.getElementById("runBtn");
 const runBtnText = document.getElementById("runBtnText");
 const tbody = document.getElementById("tbody");
@@ -700,93 +708,231 @@ let currentMandates = [];
 let currentFilter = "all";
 let currentSearch = "";
 let currentSummary = null;
+let currentBatchId = null;
 
-// Tab Navigation Switching
-navBtns.forEach(btn => {
-    btn.addEventListener("click", () => {
-        const targetTab = btn.dataset.tab;
-        
-        navBtns.forEach(b => {
-            b.classList.remove("bg-surface-container-highest", "text-primary", "border-l-4", "border-primary");
-            b.classList.add("text-on-surface-variant");
-        });
-        btn.classList.add("bg-surface-container-highest", "text-primary", "border-l-4", "border-primary");
-        btn.classList.remove("text-on-surface-variant");
+function escapeHtml(val) {
+    if (val === null || val === undefined) return "";
+    return String(val)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
 
-        tabContents.forEach(tab => {
-            tab.classList.remove("active");
-            if (tab.id === `tab-${targetTab}`) {
-                tab.classList.add("active");
-            }
-        });
+function pct(x) { return (Number(x || 0) * 100).toFixed(1) + "%"; }
+function inr(x) { return "₹" + Number(x || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 }); }
 
-        if (targetTab === "audit-stream") {
-            loadAuditStream();
+function showError(message) {
+    const banner = document.getElementById("errorBanner");
+    const text = document.getElementById("errorBannerText");
+    text.textContent = message;
+    banner.classList.remove("hidden");
+}
+
+function clearError() {
+    document.getElementById("errorBanner").classList.add("hidden");
+}
+
+function switchTab(targetTab) {
+    navBtns.forEach(b => {
+        const active = b.dataset.tab === targetTab;
+        if (b.closest("nav")?.classList.contains("md:hidden")) {
+            b.classList.toggle("bg-surface-container-highest", active);
+            b.classList.toggle("text-primary", active);
+            b.classList.toggle("border-primary/50", active);
+            b.classList.toggle("text-on-surface-variant", !active);
+            b.classList.toggle("border-transparent", !active);
+        } else {
+            b.classList.toggle("bg-surface-container-highest", active);
+            b.classList.toggle("text-primary", active);
+            b.classList.toggle("border-l-4", active);
+            b.classList.toggle("border-primary", active);
+            b.classList.toggle("text-on-surface-variant", !active);
         }
     });
+
+    tabContents.forEach(tab => {
+        tab.classList.toggle("active", tab.id === `tab-${targetTab}`);
+    });
+
+    if (targetTab === "audit-stream") {
+        loadAuditStream();
+    } else if (targetTab === "system-status") {
+        loadSystemStatus();
+    }
+}
+
+navBtns.forEach(btn => {
+    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
 });
 
+document.getElementById("viewAllLedgerBtn")?.addEventListener("click", () => switchTab("ledger"));
+document.getElementById("retryConnectionBtn")?.addEventListener("click", () => initializeTerminal());
+document.getElementById("refreshAuditBtn")?.addEventListener("click", loadAuditStream);
+document.getElementById("auditStageFilter")?.addEventListener("change", loadAuditStream);
+document.getElementById("refreshStatusBtn")?.addEventListener("click", loadSystemStatus);
 runBtn.addEventListener("click", () => executeBatch(true));
 
-// Initial load
 document.addEventListener("DOMContentLoaded", () => {
-    executeBatch(false);
+    setupFilters();
+    initializeTerminal();
 });
+
+async function initializeTerminal() {
+    clearError();
+    await loadSystemStatus();
+    const loaded = await loadPersistedBatch();
+    if (!loaded) {
+        await executeBatch(false);
+    }
+}
+
+async function loadPersistedBatch() {
+    try {
+        const [metricsRes, mandatesRes] = await Promise.all([
+            fetch(`${API_BASE}/metrics`),
+            fetch(`${API_BASE}/mandates`),
+        ]);
+        if (metricsRes.status === 404 || mandatesRes.status === 404) {
+            return false;
+        }
+        if (!metricsRes.ok || !mandatesRes.ok) {
+            throw new Error(`HTTP ${metricsRes.status}/${mandatesRes.status}`);
+        }
+        const summary = await metricsRes.json();
+        const mandates = await mandatesRes.json();
+        currentSummary = summary;
+        currentMandates = mandates;
+        updateUI(summary, mandates);
+        runBtnText.textContent = "RE-RUN BATCH";
+        return true;
+    } catch (err) {
+        showError(`Backend connection failed (${err.message}). Verify FastAPI is running and retry.`);
+        return true;
+    }
+}
 
 async function executeBatch(force = true) {
     runBtn.disabled = true;
     runBtnText.textContent = "EXECUTING_LOOP...";
+    clearError();
 
     try {
         const res = await fetch(`${API_BASE}/batch/run?force_regenerate=${force}`, { method: "POST" });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        if (!res.ok) {
+            let detail = `HTTP ${res.status}`;
+            try {
+                const payload = await res.json();
+                if (payload?.detail) detail = payload.detail;
+            } catch (_) {}
+            throw new Error(detail);
+        }
         const data = await res.json();
-        currentMandates = data.mandates;
-        currentSummary = data.summary;
-        updateUI(data.summary, data.mandates);
+        currentBatchId = data.batch_id || null;
+        currentMandates = data.mandates || [];
+        currentSummary = data.summary || null;
+        if (currentSummary) {
+            updateUI(currentSummary, currentMandates);
+        }
+        await loadSystemStatus();
     } catch (err) {
-        console.warn("Backend offline, running deterministic local simulation:", err);
-        const fallback = generateFallbackData();
-        currentMandates = fallback.mandates;
-        currentSummary = fallback.summary;
-        updateUI(fallback.summary, fallback.mandates);
+        showError(`Batch execution failed: ${err.message}`);
     } finally {
         runBtn.disabled = false;
         runBtnText.textContent = "RE-RUN BATCH";
     }
 }
 
-function pct(x) { return (x * 100).toFixed(1) + "%"; }
-function inr(x) { return "₹" + Number(x).toLocaleString("en-IN", { maximumFractionDigits: 2 }); }
-
 function updateUI(summary, mandates) {
-    // Top KPIs
     document.getElementById("kpiBaseline").textContent = pct(summary.baseline_recovery_rate);
     document.getElementById("kpiPredictive").textContent = pct(summary.predictive_recovery_rate);
-    
-    const lift = (summary.predictive_recovery_rate - summary.baseline_recovery_rate);
+
+    const lift = summary.predictive_recovery_rate - summary.baseline_recovery_rate;
     document.getElementById("kpiLift").textContent = `+${pct(lift)} Net Lift`;
-    
+
     document.getElementById("kpiGross").textContent = inr(summary.predictive_amount_recovered);
+    document.getElementById("kpiBaselineAmount").textContent = `vs ${inr(summary.baseline_amount_recovered)} baseline`;
     document.getElementById("kpiNet").textContent = inr(summary.net_recovered_after_cost);
     document.getElementById("kpiCost").textContent = inr(summary.total_outreach_cost);
     document.getElementById("kpiStops").textContent = summary.stopped_unresolved_count;
-    
-    // Lift graph bars
+
+    const baselineAmt = Number(summary.baseline_amount_recovered || 0);
+    const netAmt = Number(summary.net_recovered_after_cost || 0);
+    const roiGain = baselineAmt > 0 ? Math.round(((netAmt - baselineAmt) / baselineAmt) * 100) : 0;
+    document.getElementById("liftEfficiencyLabel").textContent = `+${roiGain}% NET REVENUE GAIN`;
+
     document.getElementById("barBaseline").style.width = `${summary.baseline_recovery_rate * 100}%`;
     document.getElementById("barBaselineVal").textContent = pct(summary.baseline_recovery_rate);
     document.getElementById("barPredictive").style.width = `${summary.predictive_recovery_rate * 100}%`;
     document.getElementById("barPredictiveVal").textContent = pct(summary.predictive_recovery_rate);
 
-    if (summary.highlighted_correct_stop) {
-        document.getElementById("stopCaseText").textContent = summary.highlighted_correct_stop;
-    }
+    document.getElementById("stopCaseText").textContent =
+        summary.highlighted_correct_stop || "No compliant hard-stops triggered in this batch.";
 
-    document.getElementById("batchTimestamp").textContent = `LAST_EXECUTION: ${new Date().toLocaleTimeString()} • ${summary.batch_size} MANDATES`;
-    
+    const batchTag = currentBatchId ? ` • ${currentBatchId}` : "";
+    document.getElementById("batchTimestamp").textContent =
+        `LAST_SYNC: ${new Date().toLocaleTimeString()} • ${summary.batch_size} MANDATES${batchTag}`;
+    document.getElementById("batchIdLabel").textContent =
+        `${currentBatchId ? currentBatchId + " • " : ""}${summary.batch_size} RECORDS`;
+
+    // Pipeline Node dynamic telemetry
+    const directRetryCount = mandates.filter(m => m.final_status === "recovered_by_predicted_retry").length;
+    const directPct = summary.batch_size ? ((directRetryCount / summary.batch_size) * 100).toFixed(1) : "0.0";
+    document.getElementById("pipeNode1Metric").textContent = `Input: ${summary.batch_size}/${summary.batch_size} Mandates`;
+    document.getElementById("pipeNode3Metric").textContent = `Direct Recovery: ${directPct}% (${directRetryCount})`;
+    document.getElementById("pipeNode4Metric").textContent = `Outreach Cost: ${inr(summary.total_outreach_cost)}`;
+    document.getElementById("pipeNode5Metric").textContent = `Compliant Stops: ${summary.stopped_unresolved_count}`;
+
+    renderDashboardSnapshot(mandates);
     updateStoppedMandatesView(mandates);
-    setupFilters();
     renderTable();
+}
+
+function statusBadgeHtml(status) {
+    if (status === "recovered_by_predicted_retry") {
+        return `<span class="inline-block px-2 py-0.5 border border-secondary text-secondary bg-secondary/10 rounded-sm text-[11px] font-label-xs font-bold">RECOVERED_BY_RETRY</span>`;
+    }
+    if (status === "recovered_by_promise") {
+        return `<span class="inline-block px-2 py-0.5 border border-primary text-primary bg-primary/10 rounded-sm text-[11px] font-label-xs font-bold">RECOVERED_BY_PROMISE</span>`;
+    }
+    if (status === "recovered_partial") {
+        return `<span class="inline-block px-2 py-0.5 border border-primary-container text-primary-container bg-primary-container/10 rounded-sm text-[11px] font-label-xs font-bold">RECOVERED_PARTIAL</span>`;
+    }
+    return `<span class="inline-block px-2 py-0.5 border border-on-tertiary-container text-on-tertiary-container bg-tertiary-container/30 rounded-sm text-[11px] font-label-xs font-bold">STOPPED_UNRESOLVED</span>`;
+}
+
+function renderDashboardSnapshot(mandates) {
+    const container = document.getElementById("dashboardSnapshotRows");
+    if (!container) return;
+    if (!mandates.length) {
+        container.innerHTML = `<div class="text-on-surface-variant">No records yet.</div>`;
+        return;
+    }
+    const stopped = mandates.filter(m => m.final_status === "stopped_unresolved").slice(0, 4);
+    const promises = mandates.filter(m => m.final_status === "recovered_by_promise" || m.final_status === "recovered_partial").slice(0, 3);
+    const retries = mandates.filter(m => m.final_status === "recovered_by_predicted_retry").slice(0, 3);
+    const picks = [...stopped, ...promises, ...retries].slice(0, 8);
+
+    container.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+            ${picks.map(m => `
+                <div class="bg-surface-container-lowest border border-outline-variant/60 p-2.5 rounded-sm flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <span class="text-primary font-bold">${escapeHtml(m.mandate.mandate_id)}</span>
+                            <span class="text-on-surface truncate">${escapeHtml(m.mandate.user_name)}</span>
+                            <span class="text-on-surface-variant text-[11px]">(${escapeHtml(m.mandate.bank)})</span>
+                        </div>
+                        <div class="text-[11px] text-on-surface-variant truncate mt-0.5">
+                            ${m.stop_reason ? escapeHtml(m.stop_reason) : `Recovered ${escapeHtml(inr(m.amount_recovered))}`}
+                        </div>
+                    </div>
+                    <div class="shrink-0">${statusBadgeHtml(m.final_status)}</div>
+                </div>
+            `).join("")}
+        </div>
+    `;
 }
 
 function updateStoppedMandatesView(mandates) {
@@ -802,12 +948,12 @@ function updateStoppedMandatesView(mandates) {
     stoppedList.innerHTML = stopped.map(m => `
         <div class="bg-surface-container-lowest border border-outline-variant/60 p-3 rounded-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 font-code-sm text-xs">
             <div>
-                <span class="text-primary font-bold">${m.mandate.mandate_id}</span> • 
-                <strong>${m.mandate.user_name}</strong> (${m.mandate.bank}) — 
-                <span class="text-on-tertiary-container font-bold">${m.stop_reason || 'Outreach budget exhausted with no response'}</span>
+                <span class="text-primary font-bold">${escapeHtml(m.mandate.mandate_id)}</span> •
+                <strong>${escapeHtml(m.mandate.user_name)}</strong> (${escapeHtml(m.mandate.bank)}) —
+                <span class="text-on-tertiary-container font-bold">${escapeHtml(m.stop_reason || 'Outreach budget exhausted with no response')}</span>
             </div>
-            <div class="flex items-center gap-2">
-                <span class="text-on-surface-variant">Amount: ${inr(m.mandate.amount)}</span>
+            <div class="flex items-center gap-2 shrink-0">
+                <span class="text-on-surface-variant">Amount: ${escapeHtml(inr(m.mandate.amount))}</span>
                 <span class="bg-tertiary-container text-on-tertiary-container px-2 py-0.5 rounded-sm font-label-xs text-[10px]">HALTED</span>
             </div>
         </div>
@@ -859,31 +1005,21 @@ function renderTable() {
         const tr = document.createElement("tr");
         tr.className = "hover:bg-surface-container transition-colors cursor-pointer";
         const baselineOk = m.baseline_attempt.outcome === "success";
-
-        let statusBadge = "";
-        if (m.final_status === "recovered_by_predicted_retry") {
-            statusBadge = `<span class="inline-block px-2 py-0.5 border border-secondary text-secondary bg-secondary/10 rounded-sm text-[11px] font-label-xs font-bold">RECOVERED_BY_RETRY</span>`;
-        } else if (m.final_status === "recovered_by_promise") {
-            statusBadge = `<span class="inline-block px-2 py-0.5 border border-primary text-primary bg-primary/10 rounded-sm text-[11px] font-label-xs font-bold">RECOVERED_BY_PROMISE</span>`;
-        } else if (m.final_status === "recovered_partial") {
-            statusBadge = `<span class="inline-block px-2 py-0.5 border border-primary-container text-primary-container bg-primary-container/10 rounded-sm text-[11px] font-label-xs font-bold">RECOVERED_PARTIAL</span>`;
-        } else {
-            statusBadge = `<span class="inline-block px-2 py-0.5 border border-on-tertiary-container text-on-tertiary-container bg-tertiary-container/30 rounded-sm text-[11px] font-label-xs font-bold">STOPPED_UNRESOLVED</span>`;
-        }
+        const safeId = escapeHtml(m.mandate.mandate_id);
 
         tr.innerHTML = `
-            <td class="p-panel-padding font-bold text-primary">${m.mandate.mandate_id}</td>
-            <td class="p-panel-padding">${m.mandate.user_name}</td>
-            <td class="p-panel-padding text-on-surface-variant">${m.mandate.bank}</td>
-            <td class="p-panel-padding text-right font-bold">${inr(m.mandate.amount)}</td>
+            <td class="p-panel-padding font-bold text-primary">${safeId}</td>
+            <td class="p-panel-padding">${escapeHtml(m.mandate.user_name)}</td>
+            <td class="p-panel-padding text-on-surface-variant">${escapeHtml(m.mandate.bank)}</td>
+            <td class="p-panel-padding text-right font-bold">${escapeHtml(inr(m.mandate.amount))}</td>
             <td class="p-panel-padding">
                 <span class="${baselineOk ? 'text-secondary' : 'text-on-surface-variant/60'} text-xs">
                     ${baselineOk ? '✓ PASS' : '✗ FAIL'}
                 </span>
             </td>
-            <td class="p-panel-padding">${statusBadge}</td>
+            <td class="p-panel-padding">${statusBadgeHtml(m.final_status)}</td>
             <td class="p-panel-padding text-right font-bold ${m.amount_recovered > 0 ? 'text-secondary' : 'text-on-surface-variant/50'}">
-                ${inr(m.amount_recovered)}
+                ${escapeHtml(inr(m.amount_recovered))}
             </td>
             <td class="p-panel-padding text-center">
                 <span class="material-symbols-outlined text-sm text-on-surface-variant hover:text-primary transition-colors">history</span>
@@ -892,16 +1028,18 @@ function renderTable() {
 
         const detailTr = document.createElement("tr");
         detailTr.className = "hidden bg-surface-container-high border-b border-outline-variant";
-        detailTr.innerHTML = `<td colspan="8" class="p-4" id="detail-${m.mandate.mandate_id}">
-            <div class="text-xs text-on-surface-variant font-code-sm">Loading audit events...</div>
-        </td>`;
+        const detailTd = document.createElement("td");
+        detailTd.colSpan = 8;
+        detailTd.className = "p-4";
+        detailTd.innerHTML = `<div class="text-xs text-on-surface-variant font-code-sm">Loading audit events...</div>`;
+        detailTr.appendChild(detailTd);
 
         tr.onclick = async () => {
             const isHidden = detailTr.classList.contains("hidden");
             document.querySelectorAll("#tbody tr.bg-surface-container-high").forEach(el => el.classList.add("hidden"));
             if (isHidden) {
                 detailTr.classList.remove("hidden");
-                await renderAuditDetail(m, `detail-${m.mandate.mandate_id}`);
+                await renderAuditDetail(m, detailTd);
             }
         };
 
@@ -910,162 +1048,155 @@ function renderTable() {
     });
 }
 
-async function renderAuditDetail(m, containerId) {
-    const container = document.getElementById(containerId);
-    if (!container) return;
-
-    let trail = [];
+async function renderAuditDetail(m, container) {
     try {
-        const res = await fetch(`${API_BASE}/audit?mandate_id=${m.mandate.mandate_id}`);
-        if (res.ok) trail = await res.json();
-    } catch(e) {}
+        const res = await fetch(`${API_BASE}/audit?mandate_id=${encodeURIComponent(m.mandate.mandate_id)}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const trail = await res.json();
 
-    if (!trail || trail.length === 0) {
-        trail = generateMockTrail(m);
+        if (!trail.length) {
+            container.innerHTML = `<div class="text-xs text-on-surface-variant font-code-sm">No audit rows recorded for ${escapeHtml(m.mandate.mandate_id)}.</div>`;
+            return;
+        }
+
+        container.innerHTML = `
+            <div class="bg-surface-container-lowest border border-outline-variant p-3 rounded-sm">
+                <div class="flex justify-between items-center border-b border-outline-variant pb-2 mb-2 text-xs font-label-xs text-primary">
+                    <span>AUDIT_LOG :: ${escapeHtml(m.mandate.mandate_id)} (${escapeHtml(m.mandate.user_name)} • ${escapeHtml(m.mandate.bank)})</span>
+                    <span class="text-on-surface-variant">TARGET: ${escapeHtml(inr(m.mandate.amount))}</span>
+                </div>
+                <div class="flex flex-col gap-1.5 font-code-sm text-xs">
+                    ${trail.map(t => {
+                        const isStop = String(t.action || "").includes("stop") || String(t.reason || "").includes("stopping");
+                        const stageColor = t.stage === 'detect' ? 'text-primary' :
+                                           t.stage === 'predict' ? 'text-secondary' :
+                                           t.stage === 'prevent' ? 'text-secondary-fixed' :
+                                           t.stage === 'recover' ? 'text-primary-container' : 'text-on-surface';
+                        return `
+                            <div class="flex items-start gap-2 border-b border-outline-variant/20 pb-1">
+                                <span class="${stageColor} font-bold shrink-0 uppercase w-20">[${escapeHtml(t.stage)}]</span>
+                                <span class="text-on-surface font-semibold shrink-0">${escapeHtml(t.action)}:</span>
+                                <span class="${isStop ? 'text-on-tertiary-container font-bold' : 'text-on-surface-variant'}">${escapeHtml(t.reason)}</span>
+                                ${t.amount ? `<span class="ml-auto text-secondary font-bold shrink-0">${escapeHtml(inr(t.amount))}</span>` : ''}
+                            </div>
+                        `;
+                    }).join("")}
+                </div>
+            </div>
+        `;
+    } catch (err) {
+        container.innerHTML = `<div class="text-xs text-on-tertiary-container font-code-sm">Failed to load audit trail: ${escapeHtml(err.message)}</div>`;
     }
-
-    container.innerHTML = `
-        <div class="bg-surface-container-lowest border border-outline-variant p-3 rounded-sm">
-            <div class="flex justify-between items-center border-b border-outline-variant pb-2 mb-2 text-xs font-label-xs text-primary">
-                <span>AUDIT_LOG :: ${m.mandate.mandate_id} (${m.mandate.user_name} • ${m.mandate.bank})</span>
-                <span class="text-on-surface-variant">TARGET: ${inr(m.mandate.amount)}</span>
-            </div>
-            <div class="flex flex-col gap-1.5 font-code-sm text-xs">
-                ${trail.map(t => {
-                    const isStop = t.action.includes("stop") || t.reason.includes("stopping");
-                    const stageColor = t.stage === 'detect' ? 'text-primary' :
-                                       t.stage === 'predict' ? 'text-secondary' :
-                                       t.stage === 'prevent' ? 'text-secondary-fixed' :
-                                       t.stage === 'recover' ? 'text-primary-container' : 'text-on-surface';
-                    return `
-                        <div class="flex items-start gap-2 border-b border-outline-variant/20 pb-1">
-                            <span class="${stageColor} font-bold shrink-0 uppercase w-20">[${t.stage}]</span>
-                            <span class="text-on-surface font-semibold shrink-0">${t.action}:</span>
-                            <span class="${isStop ? 'text-on-tertiary-container font-bold' : 'text-on-surface-variant'}">${t.reason}</span>
-                            ${t.amount ? `<span class="ml-auto text-secondary font-bold shrink-0">${inr(t.amount)}</span>` : ''}
-                        </div>
-                    `;
-                }).join("")}
-            </div>
-        </div>
-    `;
 }
 
 async function loadAuditStream() {
     const container = document.getElementById("auditStreamContainer");
     if (!container) return;
 
-    container.innerHTML = `<div class="text-on-surface-variant">Querying GET /audit (SQLite audit_log)...</div>`;
+    const stage = document.getElementById("auditStageFilter")?.value || "";
+    const qs = new URLSearchParams({ limit: "1000" });
+    if (stage) qs.set("stage", stage);
+
+    container.innerHTML = `<div class="text-on-surface-variant">Querying GET /audit...</div>`;
 
     try {
-        let logs = [];
-        try {
-            const res = await fetch(`${API_BASE}/audit`);
-            if (res.ok) logs = await res.json();
-        } catch(e) {}
+        const res = await fetch(`${API_BASE}/audit?${qs.toString()}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const logs = await res.json();
 
-        if (!logs || logs.length === 0) {
-            logs = generateFullAuditMock();
+        if (!logs.length) {
+            container.innerHTML = `<div class="text-on-surface-variant">No audit log events found for this filter. Run a batch first.</div>`;
+            return;
         }
 
         container.innerHTML = `
             <div class="flex justify-between items-center text-xs font-label-xs text-primary border-b border-outline-variant pb-2 mb-2">
-                <span>SQLITE_AUDIT_LOG_RECORDS (${logs.length} EVENTS)</span>
+                <span>PERSISTED_AUDIT_LOG_RECORDS (${logs.length} EVENTS)</span>
                 <span>ORDER: ASCENDING</span>
             </div>
             <div class="flex flex-col gap-1.5">
                 ${logs.map(l => `
                     <div class="flex items-start gap-2 border-b border-outline-variant/20 py-1 hover:bg-surface-container transition-colors">
-                        <span class="text-on-surface-variant/50 text-[10px] shrink-0 font-mono">${(l.timestamp || '').slice(11, 19)}</span>
-                        <span class="text-primary font-bold shrink-0">${l.mandate_id}</span>
-                        <span class="text-secondary uppercase font-bold shrink-0 w-16">[${l.stage}]</span>
-                        <span class="text-on-surface font-medium shrink-0">${l.action}:</span>
-                        <span class="text-on-surface-variant">${l.reason}</span>
-                        ${l.amount ? `<span class="ml-auto text-secondary font-bold shrink-0">${inr(l.amount)}</span>` : ''}
+                        <span class="text-on-surface-variant/50 text-[10px] shrink-0 font-mono">${escapeHtml((l.timestamp || '').slice(11, 19))}</span>
+                        <span class="text-primary font-bold shrink-0">${escapeHtml(l.mandate_id)}</span>
+                        <span class="text-secondary uppercase font-bold shrink-0 w-20">[${escapeHtml(l.stage)}]</span>
+                        <span class="text-on-surface font-medium shrink-0">${escapeHtml(l.action)}:</span>
+                        <span class="text-on-surface-variant">${escapeHtml(l.reason)}</span>
+                        ${l.amount ? `<span class="ml-auto text-secondary font-bold shrink-0">${escapeHtml(inr(l.amount))}</span>` : ''}
                     </div>
                 `).join("")}
             </div>
         `;
-    } catch(err) {
-        container.innerHTML = `<div class="text-on-tertiary-container">Failed to load audit stream: ${err.message}</div>`;
+    } catch (err) {
+        container.innerHTML = `<div class="text-on-tertiary-container">Failed to load audit stream: ${escapeHtml(err.message)}</div>`;
     }
 }
 
-document.getElementById("refreshAuditBtn")?.addEventListener("click", loadAuditStream);
+async function loadSystemStatus() {
+    try {
+        const res = await fetch(`${API_BASE}/system/status`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
 
-function generateMockTrail(m) {
-    const list = [
-        { stage: "detect", action: "mandate_due", reason: `Mandate due ${m.mandate.due_date}, amount Rs.${m.mandate.amount}`, amount: m.mandate.amount },
-        { stage: "baseline", action: "attempt_debit", reason: `Naive same-day retry on due date`, amount: m.mandate.amount },
-        { stage: "predict", action: "select_retry_windows", reason: `Scored candidate windows using salary proximity + ${m.mandate.bank} bank clearing data` }
-    ];
+        const db = data.database || {};
+        const stats = data.stats || {};
+        const rzp = data.razorpay || {};
+        const cfg = data.config || {};
 
-    if (m.final_status === "recovered_by_predicted_retry") {
-        list.push({ stage: "prevent", action: "attempt_debit", reason: `Debited on optimal predicted window (score 0.88)`, amount: m.mandate.amount });
-        list.push({ stage: "track", action: "resolved", reason: "Recovered via predicted retry window — no outreach spam needed" });
-    } else if (m.final_status === "stopped_unresolved") {
-        list.push({ stage: "prevent", action: "stop_debit_retries", reason: "Reached max debit retries (3) without success" });
-        list.push({ stage: "recover", action: "outreach_contact_1", reason: "Sent Hinglish SMS nudge, payer response: no_response" });
-        list.push({ stage: "recover", action: "outreach_contact_2", reason: "Sent Hinglish voice call, payer response: no_response" });
-        list.push({ stage: "track", action: "hard_stop", reason: m.stop_reason || "Reached max outreach contacts (2) with no promise — stopping, flagged for manual review" });
-    } else {
-        list.push({ stage: "recover", action: "outreach_contact_1", reason: "Sent Hinglish SMS nudge, payer response: promise_to_pay" });
-        list.push({ stage: "track", action: "promise_logged", reason: "Promise-to-pay recorded: agreed full settlement" });
+        if (stats.latest_batch_id) currentBatchId = stats.latest_batch_id;
+
+        const envText = String(data.environment || "development").toUpperCase();
+        const dbLabel = db.backend === "postgres" ? "NEON POSTGRES" : "SQLITE";
+        const durabilityLabel = db.durable ? "DURABLE" : "EPHEMERAL /tmp";
+
+        document.getElementById("envBadge").textContent = `v${data.version || "1.0.0"} • ${envText}`;
+        document.getElementById("sidebarEngineTitle").textContent =
+            data.status === "ok" ? "FASTAPI ENGINE ACTIVE" : "ENGINE DEGRADED";
+        document.getElementById("sidebarStatusDot").className =
+            `w-2 h-2 rounded-full ${data.status === "ok" ? "bg-secondary animate-pulse" : "bg-on-tertiary-container"}`;
+        document.getElementById("sidebarEnv").textContent = envText;
+        document.getElementById("sidebarStore").textContent = `${dbLabel} (${durabilityLabel})`;
+        document.getElementById("sidebarAuditCount").textContent = `${stats.audit_log_rows ?? 0} ROWS`;
+
+        document.getElementById("diagApiStatus").textContent =
+            data.status === "ok" ? `ONLINE (${envText})` : "DEGRADED";
+        document.getElementById("diagApiDetail").textContent = `FastAPI v${data.version || "1.0.0"}`;
+        document.getElementById("diagDbRows").textContent = `${stats.audit_log_rows ?? 0} ROWS`;
+        document.getElementById("diagDbLocation").textContent = `${dbLabel} • ${durabilityLabel}`;
+        document.getElementById("diagBatchCount").textContent = `${stats.batch_runs_count ?? 0} RUNS`;
+        document.getElementById("diagBatchId").textContent = stats.latest_batch_id || "No batch recorded";
+        document.getElementById("diagRzpMode").textContent = String(rzp.mode || "mock").toUpperCase();
+        document.getElementById("diagRzpDetail").textContent = rzp.fallback_reason
+            ? `Fallback: ${rzp.fallback_reason}`
+            : (rzp.configured ? "Test credentials active" : "Deterministic offline simulator");
+
+        const weights = cfg.weights || {};
+        document.getElementById("diagConfigGrid").innerHTML = `
+            <div class="bg-surface-container p-3 border border-outline-variant/60">
+                <div class="text-secondary font-bold mb-1">RETRY_BUDGET</div>
+                <div class="text-on-surface">Max Retries: ${escapeHtml(cfg.max_debit_retries)}</div>
+                <div class="text-[11px] mt-1">Min Gap: ${escapeHtml(cfg.min_retry_gap_days)} days</div>
+            </div>
+            <div class="bg-surface-container p-3 border border-outline-variant/60">
+                <div class="text-primary font-bold mb-1">OUTREACH_CEILING</div>
+                <div class="text-on-surface">Max Contacts: ${escapeHtml(cfg.max_outreach_contacts)}</div>
+                <div class="text-[11px] mt-1">Grace Days: ${escapeHtml(cfg.promise_grace_days)} days</div>
+            </div>
+            <div class="bg-surface-container p-3 border border-outline-variant/60">
+                <div class="text-primary-container font-bold mb-1">SCORING_WEIGHTS</div>
+                <div class="text-on-surface">Salary: ${escapeHtml(weights.salary_proximity)} • Bank: ${escapeHtml(weights.bank_history)}</div>
+                <div class="text-[11px] mt-1">Weekday: ${escapeHtml(weights.weekday)}</div>
+            </div>
+            <div class="bg-surface-container p-3 border border-outline-variant/60">
+                <div class="text-secondary-fixed font-bold mb-1">BATCH_DEFAULTS</div>
+                <div class="text-on-surface">Default Size: ${escapeHtml(cfg.batch_size)}</div>
+                <div class="text-[11px] mt-1">Persistence: ${escapeHtml(dbLabel)}</div>
+            </div>
+        `;
+    } catch (err) {
+        document.getElementById("sidebarEngineTitle").textContent = "ENGINE OFFLINE";
+        document.getElementById("sidebarStatusDot").className = "w-2 h-2 rounded-full bg-on-tertiary-container";
     }
-    return list;
-}
-
-function generateFullAuditMock() {
-    const mock = [];
-    for (let i = 0; i < 60; i++) {
-        const id = `MND${1000 + i}`;
-        mock.push({ timestamp: "2026-08-29T06:30:00Z", mandate_id: id, stage: "detect", action: "mandate_due", reason: `Mandate due, amount Rs.${999}`, amount: 999 });
-        mock.push({ timestamp: "2026-08-29T06:30:01Z", mandate_id: id, stage: "predict", action: "select_retry_windows", reason: "Scored candidate windows using salary proximity + bank patterns" });
-        mock.push({ timestamp: "2026-08-29T06:30:02Z", mandate_id: id, stage: "prevent", action: "attempt_debit", reason: "Attempt on optimal predicted window", amount: 999 });
-    }
-    return mock;
-}
-
-function generateFallbackData() {
-    const summary = {
-        batch_size: 60,
-        baseline_recovery_rate: 0.383,
-        predictive_recovery_rate: 0.933,
-        baseline_amount_recovered: 40977.0,
-        predictive_amount_recovered: 91394.5,
-        total_outreach_cost: 5.9,
-        net_recovered_after_cost: 91388.6,
-        stopped_unresolved_count: 4,
-        highlighted_correct_stop: "Aman Singh (MND1018): 2 outreach attempt(s), no promise-to-pay, stopped per rule 'reached max outreach contacts (2) with no promise — stopping, flagged for manual review'. Correctly avoided a MND1018 3rd+ contact instead of over-collecting."
-    };
-
-    const banks = ["HDFC", "ICICI", "SBI", "Axis", "Kotak", "PNB"];
-    const names = ["Aman Singh", "Priya Sharma", "Rohan Verma", "Sneha Iyer", "Vikram Gupta", "Ananya Reddy", "Karan Mehta", "Divya Rao"];
-    const mandates = [];
-
-    for (let i = 0; i < 60; i++) {
-        const isStop = i < 4;
-        const isPromise = i >= 4 && i < 12;
-        const amount = [499, 999, 1499, 2499, 4999][i % 5];
-        mandates.push({
-            mandate: {
-                mandate_id: `MND${1000 + i}`,
-                user_name: names[i % names.length] + (i >= names.length ? ` ${Math.floor(i/names.length)+1}` : ''),
-                bank: banks[i % banks.length],
-                amount: amount,
-                due_date: "2026-08-01",
-                salary_credit_day: 1
-            },
-            baseline_attempt: {
-                outcome: (!isStop && (i % 3 === 0)) ? "success" : "failed"
-            },
-            final_status: isStop ? "stopped_unresolved" : (isPromise ? "recovered_by_promise" : "recovered_by_predicted_retry"),
-            amount_recovered: isStop ? 0 : amount,
-            stop_reason: isStop ? "Reached max outreach contacts (2) with no promise — stopping, flagged for manual review" : null
-        });
-    }
-
-    return { summary, mandates };
 }
 </script>
 </body>

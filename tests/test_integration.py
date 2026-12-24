@@ -1,16 +1,15 @@
-"""Integration test: spin up the FastAPI app, POST /batch/run, verify response shape
-and audit trail integrity."""
+"""Integration tests: FastAPI endpoints, persistence, security headers, and audit integrity."""
 import pytest
-from httpx import ASGITransport, AsyncClient
 
+from backend import main
 from backend.main import app
 
 
 @pytest.fixture
 def client():
-    """Synchronous test client using httpx."""
     from starlette.testclient import TestClient
-    return TestClient(app)
+    with TestClient(app) as tc:
+        yield tc
 
 
 class TestBatchRunEndpoint:
@@ -22,11 +21,10 @@ class TestBatchRunEndpoint:
         resp = client.post("/batch/run?force_regenerate=true")
         data = resp.json()
 
-        # top-level keys
+        assert "batch_id" in data
         assert "summary" in data
         assert "mandates" in data
 
-        # summary shape
         s = data["summary"]
         for key in [
             "batch_size", "baseline_recovery_rate", "predictive_recovery_rate",
@@ -65,32 +63,67 @@ class TestBatchRunEndpoint:
             assert audit_resp.status_code == 200
             trail = audit_resp.json()
             assert len(trail) > 0, f"No audit entries for {mid}"
-            # Every trail entry should reference the correct mandate
             for entry in trail:
                 assert entry["mandate_id"] == mid
 
+    def test_cold_start_reads_persisted_batch_from_db(self, client):
+        batch = client.post("/batch/run?force_regenerate=true&batch_size=12")
+        assert batch.status_code == 200
+        first_id = batch.json()["mandates"][0]["mandate"]["mandate_id"]
 
-class TestOtherEndpoints:
-    def test_health(self, client):
-        resp = client.get("/health")
-        assert resp.status_code == 200
-        assert resp.json()["status"] == "ok"
-
-    def test_mandates_before_batch_returns_404(self, client):
-        """GET /mandates before any batch run should return 404, not crash."""
-        # Clear the cache by importing and resetting
-        from backend import main
+        # Simulate a cold serverless instance with empty in-memory cache
+        main._last_run_cache["batch_id"] = None
         main._last_run_cache["outcomes"] = []
         main._last_run_cache["summary"] = None
 
+        mandates_resp = client.get("/mandates")
+        metrics_resp = client.get("/metrics")
+        single_resp = client.get(f"/mandates/{first_id}")
+
+        assert mandates_resp.status_code == 200
+        assert len(mandates_resp.json()) == 12
+        assert metrics_resp.status_code == 200
+        assert metrics_resp.json()["batch_size"] == 12
+        assert single_resp.status_code == 200
+        assert single_resp.json()["mandate"]["mandate_id"] == first_id
+
+
+class TestOtherEndpoints:
+    def test_dashboard_served_at_root(self, client):
+        resp = client.get("/")
+        assert resp.status_code == 200
+        assert "text/html" in resp.headers["content-type"]
+        assert "MANDATE_RECOVERY_TERMINAL" in resp.text
+
+    def test_favicon_served(self, client):
+        resp = client.get("/favicon.ico")
+        assert resp.status_code == 200
+        assert "svg" in resp.headers["content-type"]
+
+    def test_health_and_security_headers(self, client):
+        resp = client.get("/health")
+        assert resp.status_code == 200
+        body = resp.json()
+        assert body["status"] == "ok"
+        assert body["database"]["healthy"] is True
+        assert resp.headers["x-content-type-options"] == "nosniff"
+        assert resp.headers["x-frame-options"] == "DENY"
+        assert "x-request-id" in resp.headers
+
+    def test_system_status_endpoint(self, client):
+        client.post("/batch/run?force_regenerate=true&batch_size=10")
+        resp = client.get("/system/status")
+        assert resp.status_code == 200
+        body = resp.json()
+        assert body["status"] == "ok"
+        assert body["stats"]["batch_runs_count"] == 1
+        assert body["stats"]["audit_log_rows"] > 0
+
+    def test_mandates_before_batch_returns_404(self, client):
         resp = client.get("/mandates")
         assert resp.status_code == 404
 
     def test_metrics_before_batch_returns_404(self, client):
-        from backend import main
-        main._last_run_cache["outcomes"] = []
-        main._last_run_cache["summary"] = None
-
         resp = client.get("/metrics")
         assert resp.status_code == 404
 
@@ -105,3 +138,7 @@ class TestOtherEndpoints:
         client.post("/batch/run?force_regenerate=true")
         resp = client.get("/mandates/NONEXISTENT")
         assert resp.status_code == 404
+
+    def test_batch_size_validation(self, client):
+        resp = client.post("/batch/run?batch_size=9999")
+        assert resp.status_code == 422

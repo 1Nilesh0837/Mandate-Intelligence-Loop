@@ -13,12 +13,19 @@ env/
 
 # SQLite databases (generated at runtime)
 *.db
+*.db-shm
+*.db-wal
 
 # Generated data (re-created on first run)
 data/synthetic_mandates.json
 
 # Environment secrets
 .env
+.env.local
+.env.*.local
+
+# Vercel
+.vercel/
 
 # IDE / editor
 .vscode/
@@ -41,4 +48,3 @@ coverage.xml
 # Hackathon submission form drafts
 docs/SUBMISSION.md
 docs/
-
